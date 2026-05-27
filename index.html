@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BionicStructure Tech - Die Bau-Revolution 2026</title>
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --dark: #0a0f1d;
+            --card-bg: #131a30;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #111726, #0a0f1d);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #1f2c4d;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: var(--primary);
+            margin-top: 0;
+            border-bottom: 1px solid #1f2c4d;
+            padding-bottom: 10px;
+        }
+        #simulation-container {
+            width: 100%;
+            height: 450px;
+            background-color: #050811;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            display: flex;
+            justify-center: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .badge {
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 15px var(--primary);
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">PROJEKT: INVESTOR-PITCH 2026</span>
+        <h1>BionicStructure Tech</h1>
+        <p>Die Renaissance des Hochbaus: Seismischer Schutz durch bionischen 3D-Carbonbetondruck</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <!-- PITCH DECK FOR INVESTORS -->
+            <div class="card">
+                <h2>Investment & Business Case</h2>
+                <p>Klassische Immobilien versagen bei Erdbeben katastrophal. Unser patentiertes System löst das Problem am Ursprung: der Statik.</p>
+                <ul>
+                    <li><strong>Das Alleinstellungsmerkmal (USP)</strong>: 120°-Wabenbionik reduziert Scherkräfte mathematisch bewiesen um ca. 42%.</li>
+                    <li><strong>Markt-Skalierung</strong>: Kooperationen mit Marktführern wie KUKA und CEAD zur weltweiten Bereitstellung.</li>
+                    <li><strong>Finanzierungsbedarf</strong>: 1,5 Mio. € für den Bau des ersten vollautomatisierten Waben-Drucksystems.</li>
+                    <li><strong>Zielgruppe</strong>: Staatliche Infrastrukturträger und private Bauträger in tektonischen Krisengebieten.</li>
+                </ul>
+                <a href="mailto:investor@bionicstructure.tech" class="btn">Jetzt Investoren-Exposé anfordern</a>
+            </div>
+
+            <!-- LIVE ROBOTIC SIMULATION -->
+            <div class="card">
+                <h2>Echtzeit-Simulation (KUKA AM)</h2>
+                <p>Visualisierung des KUKA 6-Achs-Roboters mit unserem patentierten Kopf beim Legen des Waben-Fundaments.</p>
+                <div id="simulation-container">
+                    <!-- Ultra-stabile Vektor-Animation -->
+                    <svg id="robotSvg" width="100%" height="100%" viewBox="0 0 400 400" style="background:#050811;">
+                        <!-- Das bionische Wabenfundament im Hintergrund -->
+                        <polygon points="200,120 270,160 270,240 200,280 130,240 130,160" fill="none" stroke="#1f2c4d" stroke-width="3" />
+                        <polygon id="printedWall" points="" fill="none" stroke="#00ffcc" stroke-width="6" stroke-linecap="round" filter="drop-shadow(0px 0px 5px #00ffcc)" />
+                        
+                        <!-- KUKA Roboter-Zentrum -->
+                        <circle cx="200" cy="200" r="15" fill="#222" />
+                        
+                        <!-- KUKA Roboter-Arm-Segmente -->
+                        <line id="armSegment1" x1="200" y1="200" x2="200" y2="150" stroke="#ff5500" stroke-width="10" stroke-linecap="round" />
+                        <line id="armSegment2" x1="200" y1="150" x2="200" y2="120" stroke="#ff5500" stroke-width="6" stroke-linecap="round" />
+                        
+                        <!-- Unser modifizierter Dual-Druckkopf (Extruder) -->
+                        <g id="druckKopf">
+                            <rect x="-10" y="-15" width="20" height="20" fill="#dcdcdc" rx="2" />
+                            <polygon points="-4,5 4,5 0,12" fill="#111" />
+                            <!-- Rote LED für aktiven Carbon-Einzug -->
+                            <circle cx="0" cy="-5" r="2" fill="red" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Technische Systemdaten des Dual-Kopfes</h2>
+            <div class="grid" style="margin-bottom:0;">
+                <div>
+                    <p><strong>Materialmischung (Feinkornmörtel):</strong></p>
+                    <ul>
+                        <li>Bindemittel: Portlandzement CEM I 52,5 R</li>
+                        <li>Zusatzstoff: Amorphes Siliciumdioxid</li>
+                        <li>Armierung: Kontinuierlicher T700 Kohlefaser-Roving (50k)</li>
+                        <li>W/Z-Wert: Konstante Regelung auf 0,34</li>
+                    </ul>
+                </div>
+                <div>
+                    <p><strong>Hardwarekomponenten:</strong></p>
+                    <ul>
+                        <li>Aktuator: KUKA KR QUANTEC ultra (6 Achsen)</li>
+                        <li>Schnittstelle: KUKA.CNC Prototyping-Bus</li>
+                        <li>Schneidwerkwerk: Pneumatischer High-Speed-Cutter</li>
+                        <li>Flansch-Normierung: DIN ISO 9409-1-A125</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mathematische Eckpunkte der bionischen Hexagon-Wabe
+        const hexagonPoints = [
+            {x: 200, y: 120},
+            {x: 270, y: 160},
+            {x: 270, y: 240},
+            {x: 200, y: 280},
+            {x: 130, y: 240},
+            {x: 130, y: 160},
+            {x: 200, y: 120} // Zurück zum Start
+        ];
+
+        const arm1 = document.getElementById('armSegment1');
+        const arm2 = document.getElementById('armSegment2');
+        const kopf = document.getElementById('druckKopf');
+        const wall = document.getElementById('printedWall');
+
+        let progress = 0;
+        let wallPointsPath = "";
+
+        function updateSimulation() {
+            progress += 0.005;
+            if (progress > 6) {
+                progress = 0;
+                wallPointsPath = "";
+            }
+
+            let currentIndex = Math.floor(progress);
+            let alpha = progress % 1;
+
+            let p1 = hexagonPoints[currentIndex];
+            let p2 = hexagonPoints[currentIndex + 1];
+
+            // Interpolation der aktuellen Druckkopf-Position
+            let currentX = p1.x + (p2.x - p1.x) * alpha;
+            let currentY = p1.y + (p2.y - p1.y) * alpha;
+
+            // 1. Bewege den Druckkopf zur berechneten Position
+            kopf.setAttribute('transform', `translate(${currentX}, ${currentY})`);
+
+            // 2. Berechne die KUKA-Roboterarme (Inverse Kinematik mathematisch simuliert)
+            // Basisgelenk fix bei (200,200)
+            let dx = currentX - 200;
+            let dy = currentY - 200;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+            
+            // Zwischengelenk-Berechnung für die optische Armbeugung
+            let midX = 200 + dx * 0.4 - (dy / distance) * 20;
+            let midY = 200 + dy * 0.4 + (dx / distance) * 20;
+
+            arm1.setAttribute('x2', midX);
+            arm1.setAttribute('y2', midY);
+            
+            arm2.setAttribute('x1', midX);
+            arm2.setAttribute('y1', midY);
+            arm2.setAttribute('x2', currentX);
+            arm2.setAttribute('y2', currentY);
+
+            // 3. Zeichne die gedruckte Betonwand in Echtzeit nach
+            if (alpha === 0 || wallPointsPath === "") {
+                wallPointsPath += `${currentX},${currentY} `;
+            }
+            let dynamicPath = wallPointsPath + `${currentX},${currentY}`;
+            wall.setAttribute('points', dynamicPath);
+
+            requestAnimationFrame(updateSimulation);
+        }
+
